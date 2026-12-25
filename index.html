@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produksi Kopi Indonesia dan Dunia, 1961–2024</title>
+  <meta name="description" content="Dashboard produksi kopi Indonesia dibandingkan negara produsen lain, berdasarkan data FAO 1961–2024.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='16' rx='10' ry='14' fill='%23cf2f3f'/><path d='M16 3c-5 8 5 17 0 26' stroke='white' stroke-width='2.5' fill='none'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah">
+      <h1>Produksi Kopi Indonesia dan Dunia</h1>
+      <p>Seberapa besar peran Indonesia di antara negara penghasil kopi, dan bagaimana perubahannya sejak 1961?</p>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <section class="filter" aria-label="Filter dashboard">
+      <div class="kontrol kontrol-tahun">
+        <label for="tahun">Tahun <output id="tahun-teks" for="tahun">2024</output></label>
+        <input type="range" id="tahun" min="1961" max="2024" step="1" value="2024">
+        <small>Mengubah angka ringkasan, bar chart, dan pie chart</small>
+      </div>
+      <div class="kontrol">
+        <label for="pembanding">Bandingkan Indonesia dengan</label>
+        <select id="pembanding">
+          <option value="Vietnam" selected>Vietnam</option>
+          <option value="Brasil">Brasil</option>
+          <option value="Kolombia">Kolombia</option>
+          <option value="Etiopia">Etiopia</option>
+          <option value="">Tanpa pembanding</option>
+        </select>
+        <small>Mengubah line chart</small>
+      </div>
+    </section>
+
+    <section class="ringkasan" aria-label="Angka ringkasan Indonesia">
+      <div><span>Produksi Indonesia</span><strong id="kpi-produksi"></strong></div>
+      <div><span>Peringkat dunia</span><strong id="kpi-peringkat"></strong></div>
+      <div><span>Porsi produksi dunia</span><strong id="kpi-porsi"></strong></div>
+      <div><span id="kpi-ubah-label"></span><strong id="kpi-ubah"></strong></div>
+    </section>
+
+    <div class="kisi">
+      <section class="kartu lebar">
+        <h2 id="judul-line"></h2>
+        <p class="wawasan" id="wawasan-line"></p>
+        <div class="kanvas kanvas-line"><canvas id="chart-line" role="img" aria-labelledby="judul-line wawasan-line"></canvas></div>
+      </section>
+
+      <section class="kartu">
+        <h2 id="judul-bar"></h2>
+        <p class="wawasan" id="wawasan-bar"></p>
+        <div class="kanvas kanvas-bar"><canvas id="chart-bar" role="img" aria-labelledby="judul-bar wawasan-bar"></canvas></div>
+      </section>
+
+      <section class="kartu">
+        <h2 id="judul-pie"></h2>
+        <p class="wawasan" id="wawasan-pie"></p>
+        <div class="kanvas kanvas-pie"><canvas id="chart-pie" role="img" aria-labelledby="judul-pie wawasan-pie"></canvas></div>
+        <ul class="legenda" id="legenda-pie"></ul>
+      </section>
+    </div>
+
+    <details class="kartu tabel">
+      <summary>Lihat data dalam tabel</summary>
+      <div class="gulir">
+        <table>
+          <caption id="judul-tabel"></caption>
+          <thead><tr><th scope="col">Peringkat</th><th scope="col">Negara</th><th scope="col">Produksi (ton)</th><th scope="col">Porsi dunia</th></tr></thead>
+          <tbody id="isi-tabel"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <footer class="wadah">
+    <p><strong>Sumber:</strong> Food and Agriculture Organization of the United Nations (2025), diolah oleh <a href="https://ourworldindata.org/grapher/coffee-bean-production">Our World in Data</a>. Data dirapikan kembali untuk dashboard ini.</p>
+    <p><strong>Catatan:</strong> Angka menunjukkan produksi biji kopi hijau, yaitu biji yang belum disangrai. Data Etiopia sebelum 1993 memakai catatan Etiopia sebelum pemisahan Eritrea.</p>
+    <p><strong>Foto:</strong> <a href="https://commons.wikimedia.org/wiki/File:Green_Bean_Coffee.jpg">Green Bean Coffee</a> oleh DeaPeaJay, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, dipotong dan diberi lapisan warna.</p>
+  </footer>
+
+  <script src="js/vendor/chart.umd.js"></script>
+  <script src="data/coffee-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
