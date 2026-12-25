@@ -2,9 +2,9 @@
 
 Dashboard web tentang peran Indonesia di antara negara penghasil kopi dunia. Dibuat dengan HTML, CSS, JavaScript, dan Chart.js.
 
-- **Dashboard:** `ISI LINK VERCEL`
+- **Dashboard:** https://dashboard-produksi-kopi.vercel.app
 - **Repository:** https://github.com/petraginting/dashboard-produksi-kopi
-- **Nama / NIM:** `ISI NAMA DAN NIM`
+- **Nama / NIM:** `Petra Priadi Septino Pralim Ginting / 2311102273`
 
 ![Tampilan desktop](screenshots/desktop.png)
 
